@@ -15,7 +15,7 @@ from dash import ALL, Input, Output, State, dcc, html
 from plotly.subplots import make_subplots
 
 # ── Config ────────────────────────────────────────────────────────────────────
-ETFS = ['SEMG', 'SEMI', 'VDPG', 'WTAI', 'FLXK']
+ETFS = ['SEMG', 'SEMI', 'VDPG', 'WTAI', 'FLXK', 'ISPY']
 TICKERS = {e: f'{e}.L' for e in ETFS}
 ETF_NAMES = {
     'SEMG': 'Amundi MSCI Semiconductors ESG Screened UCITS ETF',
@@ -23,6 +23,7 @@ ETF_NAMES = {
     'VDPG': 'Vanguard FTSE Dev Asia Pac ex-JP',
     'WTAI': 'WisdomTree AI',
     'FLXK': 'Franklin FTSE Korea',
+    'ISPY': 'L&G Cyber Security',
 }
 
 WATCHLIST = ['AIAI', 'ISPY', 'INRG', 'NUKZ', 'NATO', 'ROBO', 'RBTX', 'EMQQ', 'NDIA', 'HEAL']
@@ -42,7 +43,7 @@ VOLUME_ETFS    = ['VDPG', 'SEMG', 'SEMI', 'FLXK']
 WTAI_VOL_PROXY = 'AIAG.L'
 ETF_WEIGHTS    = {
     'WTAI': 29.33, 'SEMG': 24.32, 'SEMI': 19.62,
-    'FLXK': 17.36, 'VDPG':  8.01,
+    'FLXK': 17.36, 'VDPG':  8.01, 'ISPY':  1.36,
 }
 # RS ratio pairs: etf → (benchmark_ticker, fx)
 # fx='div': bench is USD, ETF is GBP → bench_gbp = bench_usd / GBPUSD
@@ -133,6 +134,7 @@ DIM      = SLATE_THEME['dim']
 CHART_COLORS = {
     'SEMG': '#22d3ee', 'SEMI': '#6366f1', 'VDPG': '#84cc16',
     'WTAI': '#facc15', 'FLXK': '#e879f9',
+    'ISPY': '#fb7185',
     'SPX':  '#94a3b8', 'NDQ':  '#f97316',
 }
 CHART_DASH = {
