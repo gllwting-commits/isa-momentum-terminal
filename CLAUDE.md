@@ -53,7 +53,7 @@ Do not convert again anywhere else.
 SEMG: SOXX    (div)  — USD bench ÷ GBPUSD → GBP
 SEMI: SOXX    (div)  — USD bench ÷ GBPUSD → GBP
 WTAI: EQQQ.L  (mul)  — GBP bench × GBPUSD → USD
-SGLS: IGLN.L  (div)  — USD bench ÷ GBPUSD → GBP
+ISPY: none yet — held from 2026-12-25, RS TREND cell shows a dash
 VDPG: VAPX.L  (None) — both GBP, straight division
 FLXK: EWY     (None) — both USD, straight division
 
@@ -172,7 +172,7 @@ Three chart modes: Price (normalised), RSI 14, Volume.
 Ticker colour palette (fixed — do not reassign):
   SEMG  #22d3ee  solid     SEMI  #6366f1  dashed
   VDPG  #84cc16  solid     WTAI  #facc15  dashed
-  SGLS  #f59e0b  solid     FLXK  #e879f9  solid
+  FLXK  #e879f9  solid     ISPY  #fb7185  solid
   SPX   #94a3b8  solid     NDQ   #f97316  dashed
 Benchmarks: SPX (^GSPC), NDQ (^IXIC) via fetch_benchmark_price().
 Timeframe bar counts (all sliced from daily cache):
@@ -241,7 +241,7 @@ fetch_radar_ticker(ticker_str) — new function
   Reads _get_daily_df() cache — no new fetch if cached.
   Wrapped in try/except — returns None on any failure.
   Do NOT call fetch_daily() for radar tickers.
-  Do NOT add radar tickers to main ETFS list.
+  Do NOT add radar tickers to main ETFS list (exception: ISPY, now held).
 
 build_radar_table(rows) — new function
   Simple html.Table. Placed before render_tab().

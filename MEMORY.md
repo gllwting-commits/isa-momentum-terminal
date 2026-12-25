@@ -497,7 +497,7 @@ NOT TOUCHED: fetch_daily, fetch_intraday, _get_daily_df, GBp
   conversion, radar tab, macro strip, any other ticker's config.
 
 ## CURRENT STATE
-Version: v1.24.0
+Version: v1.24.1
 RS-TILT rebuild: COMPLETE — Features A, B, C, D all done and verified.
 Feature A done — rs_vs_swda(ticker, lookback=31) common RS
   metric, app.py (inserted after fetch_radar_ticker). RS vs SWDA.L (iShares
@@ -535,7 +535,7 @@ Macro strip: RISK ON/LEANING ON/RISK OFF/CAUTION badge + US10Y (level
   Fetch failure shows N/A in grey. SOX also shows a red "SOX < 200d" tag
   when last close is below its 200-day SMA (display only, not scored;
   absent whenever above the SMA — no muted/placeholder state).
-Portfolio: SEMG, SEMI, VDPG, WTAI, SGLS, FLXK.
+Portfolio: SEMG, SEMI, VDPG, WTAI, FLXK, ISPY. SGLS removed, ISPY added 2026-12-25.
   IWMO removed 2026-05-30. SEMI.L added 2026-05-30. JEDG removed 2026-07-04.
 Charts tab: Price / RSI 14 / Volume modes. Timeframes 1W–1Y.
   Snapshot stat lanes below chart. Timeframe toggle 1D–1Y.
@@ -740,6 +740,15 @@ UNCERTAINTY/FOLLOW-UP: none — plan matched implementation, verification
   last_split (Signal Audit Log, item 4 below) remains separate, not part
   of D, still not started.
 
+### 2026-12-25 — v1.24.1 holdings refresh — BROWSER VERIFICATION PENDING
+CHANGED: ETF_WEIGHTS from Trading 212 screenshot (% of invested ETFs, ex-cash):
+  WTAI 29.33 / SEMG 24.32 / SEMI 19.62 / FLXK 17.36 / VDPG 8.01 / ISPY 1.36.
+REMOVED: SGLS — ETFS, ETF_NAMES, ETF_WEIGHTS, RS_BENCHMARKS, CHART_COLORS.
+ADDED: ISPY to ETFS, ETF_NAMES, ETF_WEIGHTS, CHART_COLORS (#fb7185).
+  Stays in WATCHLIST. No RS_BENCHMARKS pair and not in VOLUME_ETFS, so its
+  RS TREND and VOLUME cells show a dash until a pair is decided.
+NOT TOUCHED: fetch layer, GBp conversion, RS-TILT engine/pool, callbacks.
+
 ## REMAINING BUILD ITEMS
 0. RS-TILT rebuild — COMPLETE. Features A (common RS metric), B (allocation
    engine), C (display panel) verified 2026-07-21; D (retire ENTRY AT/ACTION)
@@ -751,7 +760,7 @@ UNCERTAINTY/FOLLOW-UP: none — plan matched implementation, verification
 2. T8 News & Catalysts tab — DEFERRED until Anthropic API credit
    is configured on Render.
 
-3. SGLS Position Review — RESOLVED 2026-07-04 — hold hedged; DXY-98 switch trigger retired;
+3. SGLS Position Review — CLOSED, position exited. Previously: hold hedged; DXY-98 switch trigger retired;
    review only on sustained GBP weakening. RSI recovered to 45.4,
    delta +9.0 at resolution.
 
