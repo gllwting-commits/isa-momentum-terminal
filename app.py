@@ -15,14 +15,13 @@ from dash import ALL, Input, Output, State, dcc, html
 from plotly.subplots import make_subplots
 
 # ── Config ────────────────────────────────────────────────────────────────────
-ETFS = ['SEMG', 'SEMI', 'VDPG', 'WTAI', 'SGLS', 'FLXK']
+ETFS = ['SEMG', 'SEMI', 'VDPG', 'WTAI', 'FLXK']
 TICKERS = {e: f'{e}.L' for e in ETFS}
 ETF_NAMES = {
     'SEMG': 'Amundi MSCI Semiconductors ESG Screened UCITS ETF',
     'SEMI': 'iShares MSCI Global Semiconductors UCITS ETF',
     'VDPG': 'Vanguard FTSE Dev Asia Pac ex-JP',
     'WTAI': 'WisdomTree AI',
-    'SGLS': 'Invesco Physical Gold ETC (GBP Hedged)',
     'FLXK': 'Franklin FTSE Korea',
 }
 
@@ -42,8 +41,8 @@ WATCHLIST_NAMES = {
 VOLUME_ETFS    = ['VDPG', 'SEMG', 'SEMI', 'FLXK']
 WTAI_VOL_PROXY = 'AIAG.L'
 ETF_WEIGHTS    = {
-    'SEMG': 51.39, 'WTAI': 15.02, 'VDPG': 11.41,
-    'SGLS': 10.80, 'FLXK':  5.28, 'SEMI': 0.0,
+    'WTAI': 29.33, 'SEMG': 24.32, 'SEMI': 19.62,
+    'FLXK': 17.36, 'VDPG':  8.01,
 }
 # RS ratio pairs: etf → (benchmark_ticker, fx)
 # fx='div': bench is USD, ETF is GBP → bench_gbp = bench_usd / GBPUSD
@@ -52,7 +51,6 @@ RS_BENCHMARKS = {
     'SEMG': ('SOXX',   'div'),
     'SEMI': ('SOXX',   'div'),
     'WTAI': ('EQQQ.L', 'mul'),
-    'SGLS': ('IGLN.L', 'div'),
     'VDPG': ('VAPX.L', None),
     'FLXK': ('EWY',    None),
 }
@@ -134,7 +132,7 @@ DIM      = SLATE_THEME['dim']
 
 CHART_COLORS = {
     'SEMG': '#22d3ee', 'SEMI': '#6366f1', 'VDPG': '#84cc16',
-    'WTAI': '#facc15', 'SGLS': '#f59e0b', 'FLXK': '#e879f9',
+    'WTAI': '#facc15', 'FLXK': '#e879f9',
     'SPX':  '#94a3b8', 'NDQ':  '#f97316',
 }
 CHART_DASH = {
